@@ -71,6 +71,6 @@ In particular, the procedure followed is the one described [here!!!!!] (where "c
 
 A detailed representation of all the features can be found in this notebook. Below, the most interesting features are shown.
 <p align="center">
-![28.png](https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/temporal.png)
+<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/temporal.png">
 Fig. 1: Temporal histogram of the number of comments during time for the subreddits
 <\p>
