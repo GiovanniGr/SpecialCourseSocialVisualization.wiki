@@ -122,10 +122,17 @@ Having a comment tree for each submission allow to study several different prope
 Fig. 4: Distribution of the number of direct comments and of the maximum depth for each subreddit  
 </p>
   
+It can be seen from the histograms above that these features decrease exponentially with the growing of the different amounts. So there are many more submissions with a little number of direct comments than with a big number, for example. This is also affected by the fact that the number of total comment is exponentially decreasing, as seen before. Regarding the different subreddits, it can be seen that "puppies" has many more direct comments that "PoliticalDiscussion". This means that generally, people tend to not a have a proper conversation in a puppy post, but just to comment the initial comment (usually an image). On the other hand, in political context, people tend to create more discussions, in which a user replies to a reply of another user and so on. In this way the number of direct comments is lower.
+For the same reason, on the opposite, the maximum depth decreases slower for "PoliticalDiscussion" and there are many more cases in which the amount is higher.
 
+Below, an example of this behaviour:
 
-
-
+<p align="center">
+<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization" alt="Matdfgeria" align="center">
+</p>
+<p align="center">
+Fig. 2: Parallelism between a submission and its author graph.  
+</p>
 
 
 
