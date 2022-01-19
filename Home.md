@@ -79,4 +79,26 @@ A detailed representation of all the features can be found in this notebook. Bel
 Fig. 1: Temporal histogram of the number of comments during time for the subreddits
 </p>
 
-In Fig. 1, it can be see the distribution of the comments written in 2 years for "puppies" and "PoliticalDiscussion" subreddits. The histograms show that the number of comments for PoliticalDiscussion is higher than for puppies. Moreover, while the distribution for puppies is constant over time, for PoliticalDiscussion it presents clearly some peaks. These correspond to some popular political event. As the starting point is the 1st. June 2019, 
+In Fig. 1, it can be see the distribution of the comments written in 2 years for "puppies" and "PoliticalDiscussion" subreddits. The histograms show that the number of comments for PoliticalDiscussion is higher than for puppies. Moreover, while the distribution for puppies is constant over time, for PoliticalDiscussion it presents clearly some peaks. These correspond to some popular political event. For example the highest peak correspond to November 2021 (as the starting point is the 1st. June 2019 and the peak is after 16-17 months), hence when the presidential elections took place in USA. This is also intuitive as usually people are more active and engaged towards big events. As the number of comments for "PoliticalDiscussion" was an order of magnitude greater than for the other subreddit, I decided to take "puppies" as reference in the distribution and to map each submission as described before.
+
+The image below shows what just described.
+<p align="center">
+<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/num_comments.png" alt="Material Bro" align="center">
+</p>
+<p align="center">
+Fig. 2: Distribution of the number of comments for each subreddit  
+</p>
+
+The histograms above are identical, as expected. In fact, a match has been performed to filter out from "PoliticalDiscussion" the submissions for which no "puppies" submissions were matching. In this way, all the biases derived from the difference in dimensions are filtered out. In fact, in a previous version of the project in which all submissions were left, the machine learning algorithm were classify based on the size of the submission, as the number of comments for "PoliticalDiscussion" were orders of magnitude, on average, bigger than for "puppies". 
+In general, it can be seen that the histograms have an exponential decrease with respect to number of comments (N.B. The scale on y-axis is exponential). This means that in the great majority of the cases, a submission has few comments. Nevertheless, there are few cases in which there is a considerable higher number of comments (over 50). 
+
+Having equalized the size of the submissions, the next step is to analyze some of the features listed above. For reasons of slenderness and readability, only a few features have been visualized here, but in [THIS NOTEBOOK!!!!] all of them are shown.
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/lifetime.png" alt="Materia" align="center">
+</p>
+<p align="center">
+Fig. 3: Distribution of the 95 percentile of the lifetime for each subreddit  
+</p>
+
+In Fig. 3, the 95% lifetime is shown. This is the 95-percentile of the time passed from the last comment of a submission and its first one. It can be seen that  even though in both cases the maximum is similar (about 4 months), there are many more examples for "puppies" in which the lifetime is longer, especially after 30 days. In my opinion this is due to the speed of political news and actuality. If posts related to puppies are extemporaneous and not related to any actuality event, differently is for political posts. These are usually related to some event in real life and they are of interests only in a short span, as the attention period of the public opinion is becoming shorter and shorter. On the other hand, a post of a puppy grabs attention more independently, but then other factors, as the preference by the social of showing before more recent posts, play an important role in the lifetime.  
