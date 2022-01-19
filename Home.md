@@ -73,4 +73,4 @@ A detailed representation of all the features can be found in this notebook. Bel
 <p align="center">
 <img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/temporal.png">
 Fig. 1: Temporal histogram of the number of comments during time for the subreddits
-<\p>
+</p>
