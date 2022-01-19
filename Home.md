@@ -27,12 +27,12 @@ We chose to use Reddit because it has the best APIs for retrieving data, and tha
 
 In this case, I tried two different approaches: fetch the data needed with the [APIs](https://www.reddit.com/dev/api/) by Reddit and retrieve the data needed from [historical databases](https://files.pushshift.io/reddit/).
 
-In this notebook, I show how to use the first method. This method have been reached after numerous attempts.
+In [this notebook], I show how to use the first method. This method have been reached after numerous attempts.
 
-In this notebook, a second method is used to retrieved the data. In particular, the data is fetched from databases updated every month of all the submissions done on subreddit. From those databases is possible then to retrieve the discussions and filter the wanted.
+In [this notebook], a second method is used to retrieved the data. In particular, the data is fetched from databases updated every month of all the submissions done on subreddit. From those databases is possible then to retrieve the discussions and filter the wanted.
 
-The networks are then created by linking the nodes (i.e. comments or authors) by the replies of each comment in the discussion. All these processes are described in the notebooks above. 
-
+The networks are then created by linking the nodes (i.e. comments or authors) by the replies of each comment in the discussion. All these processes are described in the notebooks above and they will be explained in more detail in a section below.
+ 
 This section took a lot of time to be completed. The first method allows for a better control of the data fetched and a finer customisation. On the other hand, limits on the number and frequency of request actios make this system not scalable for big amount of data. With the second method, all the submissions of a month are downloaded and it is possible then to filter only the subreddits of interest. In this way there is a big waste of resources but the entire process is faster if there is the necessity of having data for several months and a big amount of submissions.
 
 This section gave me the possibility to study and work with the APIs in general and for Reddit in particular. In addition, it allowed me to work with json files and the networkx library.
@@ -101,4 +101,38 @@ Having equalized the size of the submissions, the next step is to analyze some o
 Fig. 3: Distribution of the 95 percentile of the lifetime for each subreddit  
 </p>
 
-In Fig. 3, the 95% lifetime is shown. This is the 95-percentile of the time passed from the last comment of a submission and its first one. It can be seen that  even though in both cases the maximum is similar (about 4 months), there are many more examples for "puppies" in which the lifetime is longer, especially after 30 days. In my opinion this is due to the speed of political news and actuality. If posts related to puppies are extemporaneous and not related to any actuality event, differently is for political posts. These are usually related to some event in real life and they are of interests only in a short span, as the attention period of the public opinion is becoming shorter and shorter. On the other hand, a post of a puppy grabs attention more independently, but then other factors, as the preference by the social of showing before more recent posts, play an important role in the lifetime.  
+In Fig. 3, the 95% lifetime is shown. This is the 95-percentile of the time passed from the last comment of a submission and its first one. It can be seen that  even though in both cases the maximum is similar (about 4 months), there are many more examples for "puppies" in which the lifetime is longer, especially after 30 days. In my opinion this is due to the speed of political news and actuality. If posts related to puppies are extemporaneous and not related to any actuality event, differently is for political posts. These are usually related to some event in real life and they are of interests only in a short span, as the attention period of the public opinion is becoming shorter and shorter. On the other hand, a post of a puppy grabs attention more independently, but then other factors, as the preference by the social of showing before more recent posts, play an important role in the lifetime.
+
+
+After seeing a general feature of the submissions (timelife), it's time to start looking at the networks built over them. In this project, two networks have been built starting from each post: a comments network and an author network. The author network will be explained later on. The comments network is indeed a tree in which the root is the first comment of the discussion, each node is a comment and a node is a child of another comment if it is its direct reply.  An example can be seen below. (N.B. that the first comment visible on the left image is actually the third node in the first line, "t1_gfmsxdk")
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/commentsTree.png" alt="Matdfgesdsggssdfsria" align="center">
+</p>
+<p align="center">
+Fig. 1: Parallelism between a submission and its comment tree.  
+</p>
+
+Having a comment tree for each submission allow to study several different properties. On the image below, the number of direct comments (i.e. the number of replies to the first post, e.g. 7 in the example above) and the maximum degree of depth (i.e. the maximum number of reply to replies, e.g. 5 in the example above) are shown.
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/direct_depth.png" alt="Matdfgeria" align="center">
+</p>
+<p align="center">
+Fig. 4: Distribution of the number of direct comments and of the maximum depth for each subreddit  
+</p>
+  
+
+
+
+
+
+
+
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/authorGraph.png" alt="Matdfgeria" align="center">
+</p>
+<p align="center">
+Fig. 2: Parallelism between a submission and its author graph.  
+</p>
