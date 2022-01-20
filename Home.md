@@ -67,7 +67,7 @@ In this section, we enter the hot part of the project. While creating the networ
 
 Many different steps contributed to the final result. In particular, many efforts have been focused on the choice of the submissions to filter out. If initially, the idea was to take all the submissions, independently of the number of comments, we progressively gave more importance to this factor, and eventually, we greatly relied on it.
 
-In particular, the procedure followed is the one described [here](https://github.com/GiovanniGr/SpecialCourseSocialVisualization/blob/main/e2100786118.full.pdf) (where "cascade" is our submissions, "false-news" and "true-news" are the two categories "puppies" and "PoliticalDiscussion" and "size" is the number of comments) *To create a size-matched corpus of cascades, we consider each true-news cascade and randomly sample a matching cascade of false news, uniformly at random with replacement, from the set of false-news cascades of the same size. If no false- news cascade of the same size exists (an occurrence affecting only a relatively small fraction of cascades in both datasets, but not necessarily in a more general setting), the true cascade is not included in the subsampled cascade corpus. We refer to this process as matching false cascades to true cascades. The result is two subsampled cascade corpuses with the exact same distribution of sizes; the included cascade sizes are a subset of the cascade sizes in the original datasets.*"
+In particular, the procedure followed is the one described [here](https://github.com/GiovanniGr/SpecialCourseSocialVisualization/blob/main/e2100786118.full.pdf) (where "cascade" is our submissions, "false-news" and "true-news" are the two categories "puppies" and "PoliticalDiscussion" and "size" is the number of comments) *"To create a size-matched corpus of cascades, we consider each true-news cascade and randomly sample a matching cascade of false news, uniformly at random with replacement, from the set of false-news cascades of the same size. If no false- news cascade of the same size exists (an occurrence affecting only a relatively small fraction of cascades in both datasets, but not necessarily in a more general setting), the true cascade is not included in the subsampled cascade corpus. We refer to this process as matching false cascades to true cascades. The result is two subsampled cascade corpuses with the exact same distribution of sizes; the included cascade sizes are a subset of the cascade sizes in the original datasets.*"
 
 A detailed representation of all the features can be found in [this notebook]. Below, the most interesting features are shown. The choice of "the most interesting" will be clearer in the Machine Learning section.
 
@@ -76,7 +76,7 @@ A detailed representation of all the features can be found in [this notebook]. B
 <img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/temporal.png" alt="Material Bread logo" align="center">
 </p>
 <p align="center">
-Fig. 1: Temporal histogram of the number of comments during time for the subreddits
+Fig. 1: Temporal histogram of the number of comments during the time for the subreddits
 </p>
 
 In Fig. 1, it can be seen the distribution of the comments written in 2 years for "puppies" and "PoliticalDiscussion" subreddits. The histograms show that the number of comments for PoliticalDiscussion is higher than for puppies. Moreover, while the distribution for puppies is constant over time, for PoliticalDiscussion it presents clearly some peaks. These correspond to some popular political events. For example, the highest peak corresponds to November 2021 (as the starting point is the 1st. June 2019 and the peak is after 16-17 months), hence when the presidential elections took place in the USA. This is also intuitive as usually people are more active and engaged towards big events. As the number of comments for "PoliticalDiscussion" was an order of magnitude greater than for the other subreddit, I decided to take "puppies" as a reference in the distribution and to map each submission as described before.
@@ -109,7 +109,7 @@ In Fig. 3, the 95% lifetime is shown. This is the 95-percentile of the time pass
 
 ### Comment network
 
-After seeing a general feature of the submissions (timelife), it's time to start looking at the networks built over them. In this project, two networks have been built starting from each post: a comments network and an author network. The author's network will be explained later on. The comments network is indeed a tree in which the root is the first comment of the discussion, each node is a comment and a node is a child of another comment if it is its direct reply.  An example can be seen below. (N.B. that the first comment visible on the left image is the third node in the first line, "t1_gfmsxdk")
+After seeing a general feature of the submissions (lifetime), it's time to start looking at the networks built over them. In this project, two networks have been built starting from each post: a comments network and an author network. The author's network will be explained later on. The comments network is indeed a tree in which the root is the first comment of the discussion, each node is a comment and a node is a child of another comment if it is its direct reply.  An example can be seen below. (N.B. that the first comment visible on the left image is the third node in the first line, "t1_gfmsxdk")
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/commentsTree.png" alt="Matdfgesdsggssdfsria" align="center">
@@ -168,7 +168,7 @@ It can be seen that as always the features decrease exponentially for the same r
 
 We can see that for "PoliticalDiscussion" both features tend to have higher values and more examples in the higher values than not for "puppies". This is because, typically, in a political discussion the users (as seen before with the comments features) tend to reply to each other and to create a proper conversation. In this way, each user participates in the main discussion and therefore the connected components are bigger. On the other hand, in a "puppies" discussion, the users tend to reply to the first comment (as seen before with the direct comments) or to reply in a muddler way, so removing the first author, the components tend to be unique or few users. 
 
-For the diameter, the explanation is analogous. Having main conversations in "PoliticalDiscussion", the distances between authors of different conversations are bigger. On the other hand, in "puppies" subreddit, users reply more frequently to the first author and the distance between two of them is often the author itself or a few steps more.
+For the diameter, the explanation is analogous. Having main conversations in "PoliticalDiscussion", the distances between authors of different conversations are bigger. On the other hand, in the "puppies" subreddit, users reply more frequently to the first author and the distance between two of them is often the author itself or a few steps more.
 
 Below, a real example:
 
@@ -193,7 +193,7 @@ Fig. 10: Importance of each feature for the classification.
 </p>
 
 As it can be seen from the label above the graph, with this easy machine learning technic we reached a decent accuracy of almost 90%.
-The most important features that the model takes into account are the size of the largest connected component and the diameter. The median time has also strong importance. Number of direct comments is the first feature per importance related to the comments graph.
+The most important features that the model takes into account are the size of the largest connected component and the diameter. The median time has also strong importance. "Number of direct comments" is the first feature per importance related to the comments graph.
 It is strange to see that the random forest gives more importance to the number of comments than for cluster coefficient or H_index, as the number of comments is the same in the two groups.
 
 The importance of the features has been discussed in the sections before and this scale was expected by the considerations done. It is still interesting to see the relative importance between the sets of features. For example, the graph shows that the most important features are the ones related to the author's graphs.
