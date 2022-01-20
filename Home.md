@@ -27,11 +27,11 @@ We chose to use Reddit because it has the best APIs for retrieving data and it i
 
 In this case, I tried two different approaches: fetch the data needed with the [APIs](https://www.reddit.com/dev/api/) by Reddit and retrieve the data needed from [historical databases](https://files.pushshift.io/reddit/).
 
-In [this notebook], I show how to use the first method. This method has been reached after numerous attempts.
+In [this notebook](https://github.com/GiovanniGr/SpecialCourseSocialVisualization/blob/main/notebooks/retrieveData_createNetworks.ipynb), I show how to use the first method. This method has been reached after numerous attempts.
 
-In [this notebook], a second method is used to retrieve the data. In particular, the data is fetched from databases updated every month of all the submissions done on the subreddit. From those databases is possible then to retrieve the discussions and filter the wanted.
+In [this notebook](https://github.com/GiovanniGr/SpecialCourseSocialVisualization/blob/main/notebooks/retrieve_from_archive.ipynb), [this notebook](https://github.com/GiovanniGr/SpecialCourseSocialVisualization/blob/main/notebooks/clean_comments_monthly_retrieved.ipynb) and [this notebook](https://github.com/GiovanniGr/SpecialCourseSocialVisualization/blob/main/notebooks/build_network_from_archive_retrieved.ipynb) , a second method is used to retrieve the data. In particular, the data is fetched from databases updated every month of all the submissions done on the subreddit. From those databases is possible then to retrieve the discussions and filter the wanted.
 
-The networks are then created by linking the nodes (i.e. comments or authors) by the replies of each comment in the discussion. All these processes are described in the notebooks above and they will be explained in more detail in one section below.
+The networks are then created in [this final notebook](https://github.com/GiovanniGr/SpecialCourseSocialVisualization/blob/main/notebooks/enrichNetwork_createDictionary.ipynb) by linking the nodes (i.e. comments or authors) by the replies of each comment in the discussion. All these processes are described in the notebooks above and they will be explained in more detail in one section below.
  
 This section took a lot of time to be completed. The first method allows for better control of the data fetched and finer customization. On the other hand, limits on the number and frequency of request actions make this system not scalable for a big amount of data. With the second method, all the submissions of a month are downloaded and it is possible then to filter only the subreddits of interest. In this way, there is a big waste of resources but the entire process is faster if there is the necessity of having data for several months and a big amount of submissions.
 
@@ -63,11 +63,11 @@ In this section, we enter the hot part of the project. While creating the networ
   * median time
   * lifetime 95 percentile
   
-This notebook plots the histograms for each feature.
+[This notebook](https://github.com/GiovanniGr/SpecialCourseSocialVisualization/blob/main/notebooks/visualise_statistics.ipynb) plots the histograms for each feature.
 
 Many different steps contributed to the final result. In particular, many efforts have been focused on the choice of the submissions to filter out. If initially, the idea was to take all the submissions, independently of the number of comments, we progressively gave more importance to this factor, and eventually, we greatly relied on it.
 
-In particular, the procedure followed is the one described [here!!!!!] (where "cascade" is our submissions, "false-news" and "true-news" are the two categories "puppies" and "PoliticalDiscussion" and "size" is the number of comments) *To create a size-matched corpus of cascades, we consider each true-news cascade and randomly sample a matching cascade of false news, uniformly at random with replacement, from the set of false-news cascades of the same size. If no false- news cascade of the same size exists (an occurrence affecting only a relatively small fraction of cascades in both datasets, but not necessarily in a more general setting), the true cascade is not included in the subsampled cascade corpus. We refer to this process as matching false cascades to true cascades. The result is two subsampled cascade corpuses with the exact same distribution of sizes; the included cascade sizes are a subset of the cascade sizes in the original datasets.*"
+In particular, the procedure followed is the one described [here](https://github.com/GiovanniGr/SpecialCourseSocialVisualization/blob/main/e2100786118.full.pdf) (where "cascade" is our submissions, "false-news" and "true-news" are the two categories "puppies" and "PoliticalDiscussion" and "size" is the number of comments) *To create a size-matched corpus of cascades, we consider each true-news cascade and randomly sample a matching cascade of false news, uniformly at random with replacement, from the set of false-news cascades of the same size. If no false- news cascade of the same size exists (an occurrence affecting only a relatively small fraction of cascades in both datasets, but not necessarily in a more general setting), the true cascade is not included in the subsampled cascade corpus. We refer to this process as matching false cascades to true cascades. The result is two subsampled cascade corpuses with the exact same distribution of sizes; the included cascade sizes are a subset of the cascade sizes in the original datasets.*"
 
 A detailed representation of all the features can be found in [this notebook]. Below, the most interesting features are shown. The choice of "the most interesting" will be clearer in the Machine Learning section.
 
@@ -95,7 +95,7 @@ In general, it can be seen that the histograms have an exponential decrease with
 
 ### Lifetime features
 
-Having equalized the size of the submissions, the next step is to analyze some of the features listed above. For reasons of slenderness and readability, only a few features have been visualized here, but in [THIS NOTEBOOK!!!!] all of them are shown.
+Having equalized the size of the submissions, the next step is to analyze some of the features listed above. For reasons of slenderness and readability, only a few features have been visualized here, but in [this notebook](https://github.com/GiovanniGr/SpecialCourseSocialVisualization/blob/main/notebooks/visualise_statistics.ipynb) all of them are shown.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/lifetime.png" alt="Materia" align="center">
@@ -115,7 +115,7 @@ After seeing a general feature of the submissions (timelife), it's time to start
 <img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/commentsTree.png" alt="Matdfgesdsggssdfsria" align="center">
 </p>
 <p align="center">
-Fig. 1: Parallelism between one submission and its comment tree.  
+Fig. 4: Parallelism between one submission and its comment tree.  
 </p>
 
 Having a comment tree for each submission allows studying several different properties. On the image below, the number of direct comments (i.e. the number of replies to the first post, e.g. 7 in the example above) and the maximum degree of depth (i.e. the maximum number of replies to replies, e.g. 5 in the example above) are shown.
@@ -124,7 +124,7 @@ Having a comment tree for each submission allows studying several different prop
 <img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/direct_depth.png" alt="Matdfgeria" align="center">
 </p>
 <p align="center">
-Fig. 4: Distribution of the number of direct comments and the maximum depth for each subreddit.  
+Fig. 5: Distribution of the number of direct comments and the maximum depth for each subreddit.  
 </p>
   
 It can be seen from the histograms above that these features decrease exponentially with the growth of the different amounts. So there are many more submissions with a little number of direct comments than with a big number, for example. This is also affected by the fact that the number of total comments is exponentially decreasing, as seen before. Regarding the different subreddits, it can be seen that "puppies" have many more direct comments than "PoliticalDiscussion". This means that generally, people tend to not have a proper conversation in a puppy post, but just to comment on the initial comment (usually an image). On the other hand, in a political context, people tend to create more discussions, in which a user replies to a reply of another user and so on. In this way, the number of direct comments is lower.
@@ -133,10 +133,10 @@ For the same reason, on the opposite, the maximum depth decreases slower for "Po
 Below, an example of this behaviour:
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization" alt="Matdfgeria" align="center">
+<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/commentsExample" alt="Matdfgeria" align="center">
 </p>
 <p align="center">
-Fig. 2: Difference between a typical "puppies" and "PoliticalDiscussion" comment tree.  
+Fig. 6: Difference between a typical "puppies" and "PoliticalDiscussion" comment tree.  
 </p>
 
 
@@ -149,16 +149,16 @@ Below an example:
 <img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/authorGraph.png" alt="Matdfgeria" align="center">
 </p>
 <p align="center">
-Fig. 2: Parallelism between one submission and its author graph.  
+Fig. 7: Parallelism between one submission and its author graph.  
 </p>
 
-As before, we can study different features from this set of networks. Again, the detailed representation of all the histograms is shown in [this notebook!!!!], and below we show just a couple of them. In particular, we will see the histograms for the size of the largest connected component and the diameter of the graph.
+As before, we can study different features from this set of networks. Again, the detailed representation of all the histograms is shown in [this notebook](https://github.com/GiovanniGr/SpecialCourseSocialVisualization/blob/main/notebooks/visualise_statistics.ipynb), and below we show just a couple of them. In particular, we will see the histograms for the size of the largest connected component and the diameter of the graph.
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/conn_diam.png" alt="Matdfgeria" align="center">
 </p>
 <p align="center">
-Fig. 2: Distribution of the size of the largest connected component and the diameter for each subreddit.
+Fig. 8: Distribution of the size of the largest connected component and the diameter for each subreddit.
 </p>
 
 In the image above, the distribution of the two features for the two subreddits is shown.
@@ -173,15 +173,15 @@ For the diameter, the explanation is analogous. Having main conversations in "Po
 Below, a real example:
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/conn_diam.png" alt="Matdfgeria" align="center">
+<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/authorexample.png" alt="Matdfgeria" align="center">
 </p>
 <p align="center">
-Fig. 2: Distribution of the size of the largest connected component and the diameter for each subreddit.
+Fig. 9: Difference between a typical "puppies" and "PoliticalDiscussion" author graph.  
 </p>
 
 ## 4. Machine Learning classification
 
-For the classification of the submissions in the two subreddits, we chose to work with a random forest classification algorithm. This is because of their ease of use and relatively few parameters to tune. As always, in the [notebook] for this part everything is shown in more detail and the entire process is visible. In this section, I'm going to show only a few results of a small part of the analysis. 
+For the classification of the submissions in the two subreddits, we chose to work with a random forest classification algorithm. This is because of their ease of use and relatively few parameters to tune. As always, in the [notebook](https://github.com/GiovanniGr/SpecialCourseSocialVisualization/blob/main/notebooks/MachineLearning.ipynb) for this part everything is shown in more detail and the entire process is visible. In this section, I'm going to show only a few results of a small part of the analysis. 
 
 In particular, in this section, I show the results by filtering only the submissions with the same number of comments (as done before) and with a number of comments between 10 and 29. Moreover, I show only the results with all the features taken into consideration.
 
@@ -189,12 +189,12 @@ In particular, in this section, I show the results by filtering only the submiss
 <img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/Screenshot%202022-01-20%20at%2018.11.52.png" alt="Matdfgeria" align="center">
 </p>
 <p align="center">
-Fig. 2: Importance of each feature for the classification.
+Fig. 10: Importance of each feature for the classification.
 </p>
 
 As it can be seen from the label above the graph, with this easy machine learning technic we reached a decent accuracy of almost 90%.
 The most important features that the model takes into account are the size of the largest connected component and the diameter. The median time has also strong importance. Number of direct comments is the first feature per importance related to the comments graph.
-It is strange to see that the random forest gives more importance to the number of comments than for cluster coefficient or H_index, as the number of comments is exactly the same in the two groups.
+It is strange to see that the random forest gives more importance to the number of comments than for cluster coefficient or H_index, as the number of comments is the same in the two groups.
 
 The importance of the features has been discussed in the sections before and this scale was expected by the considerations done. It is still interesting to see the relative importance between the sets of features. For example, the graph shows that the most important features are the ones related to the author's graphs.
 
