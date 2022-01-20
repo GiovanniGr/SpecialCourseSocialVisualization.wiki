@@ -1,5 +1,7 @@
 Welcome to the SpecialCourseSocialVisualization wiki!
 
+The visualization website can be found [here](https://giovannigr.github.io/)
+
 # Report of the SpecialCourse in Social Visualization
 
 In this report, I will go through each step I followed in this project. In particular, the project has been ideally organized in 5 sections: 
@@ -202,4 +204,4 @@ The importance of the features has been discussed in the sections before and thi
 
 To conclude this project, a website has been designed and implemented. The goal is to create interactive visualizations of the different features and to show examples of them through the submissions. I recommend visiting it from a laptop (not a phone) for dimensioning reasons. Lastly, for a better user experience, it is better to have the latest version of the browser as certain functionalities are supported only in the newest (e.g. the smooth scrolling).
 
-The website can be reached [here](https://giovannigr.github.io/)
+The website can be found [here](https://giovannigr.github.io/)
