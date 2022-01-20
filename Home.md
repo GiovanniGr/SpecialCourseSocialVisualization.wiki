@@ -37,7 +37,7 @@ This section took a lot of time to be completed. The first method allows for bet
 
 This section gave me the possibility to study and work with the APIs in general and for Reddit in particular. In addition, it allowed me to work with json files and the networkx library.
 
-### 3. Statistics analysis
+## 3. Statistics analysis
 
 In this section, we enter the hot part of the project. While creating the networks, a number of features have been computed and stored. In particular, for each submission, three categories of features have been collected:
 
@@ -176,5 +176,5 @@ Below, a real example:
 Fig. 2: Distribution of the size of the largest connected component and the diameter for each subreddit.
 </p>
 
-## Machine Learning classification
+## 4. Machine Learning classification
 
