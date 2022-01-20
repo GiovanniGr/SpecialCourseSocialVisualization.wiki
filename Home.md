@@ -173,7 +173,7 @@ For the diameter, the explanation is analogous. Having main conversations in "Po
 Below, a real example:
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/authorexample.png" alt="Matdfgeria" align="center">
+<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/authorExample.png" alt="Matdfgeria" align="center">
 </p>
 <p align="center">
 Fig. 9: Difference between a typical "puppies" and "PoliticalDiscussion" author graph.  
