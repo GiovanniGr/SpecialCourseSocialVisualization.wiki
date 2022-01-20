@@ -69,7 +69,7 @@ Many different steps contributed to the final result. In particular, many effort
 
 In particular, the procedure followed is the one described [here!!!!!] (where "cascade" is our submissions, "false-news" and "true-news" are the two categories "puppies" and "PoliticalDiscussion" and "size" is the number of comments) *To create a size-matched corpus of cascades, we consider each true-news cascade and randomly sample a matching cascade of false news, uniformly at random with replacement, from the set of false-news cascades of the same size. If no false- news cascade of the same size exists (an occurrence affecting only a relatively small fraction of cascades in both datasets, but not necessarily in a more general setting), the true cascade is not included in the subsampled cascade corpus. We refer to this process as matching false cascades to true cascades. The result is two subsampled cascade corpuses with the exact same distribution of sizes; the included cascade sizes are a subset of the cascade sizes in the original datasets.*"
 
-A detailed representation of all the features can be found in this notebook. Below, the most interesting features are shown.
+A detailed representation of all the features can be found in [this notebook]. Below, the most interesting features are shown.
 
 
 <p align="center">
@@ -101,7 +101,7 @@ Having equalized the size of the submissions, the next step is to analyze some o
 Fig. 3: Distribution of the 95 percentile of the lifetime for each subreddit  
 </p>
 
-In Fig. 3, the 95% lifetime is shown. This is the 95-percentile of the time passed from the last comment of a submission and its first one. It can be seen that  even though in both cases the maximum is similar (about 4 months), there are many more examples for "puppies" in which the lifetime is longer, especially after 30 days. In my opinion this is due to the speed of political news and actuality. If posts related to puppies are extemporaneous and not related to any actuality event, differently is for political posts. These are usually related to some event in real life and they are of interests only in a short span, as the attention period of the public opinion is becoming shorter and shorter. On the other hand, a post of a puppy grabs attention more independently, but then other factors, as the preference by the social of showing before more recent posts, play an important role in the lifetime.
+In Fig. 3, the 95% lifetime is shown. This is the 95-percentile of the time passed from the last comment of a submission and its first one. It can be seen that  even though in both cases the maximum is similar (about 4 months), there are many more examples for "puppies" in which the lifetime is longer, especially after 30 days. In my opinion this is due to the speed of political news and actuality. If posts related to puppies are extemporaneous and not related to any actuality event, differently is for political posts. These are usually related to some event in real life and they are of interests only in a short span, as the attention period of the public opinion is becoming shorter and shorter. On the other hand, a post of a puppy grabs attention more independently, but then other factors, as the preference by the social of showing before more recent posts (N.B. that for "PoliticalDiscussions" the submission rate was order of magnitude higher), play an important role in the lifetime.
 
 
 #### Comment network
