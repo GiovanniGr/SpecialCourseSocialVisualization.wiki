@@ -69,7 +69,7 @@ Many different steps contributed to the final result. In particular, many effort
 
 In particular, the procedure followed is the one described [here!!!!!] (where "cascade" is our submissions, "false-news" and "true-news" are the two categories "puppies" and "PoliticalDiscussion" and "size" is the number of comments) *To create a size-matched corpus of cascades, we consider each true-news cascade and randomly sample a matching cascade of false news, uniformly at random with replacement, from the set of false-news cascades of the same size. If no false- news cascade of the same size exists (an occurrence affecting only a relatively small fraction of cascades in both datasets, but not necessarily in a more general setting), the true cascade is not included in the subsampled cascade corpus. We refer to this process as matching false cascades to true cascades. The result is two subsampled cascade corpuses with the exact same distribution of sizes; the included cascade sizes are a subset of the cascade sizes in the original datasets.*"
 
-A detailed representation of all the features can be found in [this notebook]. Below, the most interesting features are shown.
+A detailed representation of all the features can be found in [this notebook]. Below, the most interesting features are shown. The choice of "the most interesting" will be clearer in the Machine Learning section.
 
 
 <p align="center">
@@ -178,3 +178,25 @@ Fig. 2: Distribution of the size of the largest connected component and the diam
 
 ## 4. Machine Learning classification
 
+For the classification of the submissions in the two subreddits, we chose to work with a random forest classification algorithm. This is because of their ease of use and relatively few parameters to tune. As always, in the [notebook] for this part everything is shown in more detail and the entire process is visible. In this section, I'm going to show only a few results of a small part of the analysis. 
+
+In particular, in this section, I show the results by filtering only the submissions with the same number of comments (as done before) and with a number of comments between 10 and 29. Moreover, I show only the results with all the features taken into consideration.
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/Screenshot%202022-01-20%20at%2018.11.52.png" alt="Matdfgeria" align="center">
+</p>
+<p align="center">
+Fig. 2: Importance of each feature for the classification.
+</p>
+
+As it can be seen from the label above the graph, with this easy machine learning technic we reached a decent accuracy of almost 90%.
+The most important features that the model takes into account are the size of the largest connected component and the diameter. The median time has also strong importance. Number of direct comments is the first feature per importance related to the comments graph.
+It is strange to see that the random forest gives more importance to the number of comments than for cluster coefficient or H_index, as the number of comments is exactly the same in the two groups.
+
+The importance of the features has been discussed in the sections before and this scale was expected by the considerations done. It is still interesting to see the relative importance between the sets of features. For example, the graph shows that the most important features are the ones related to the author's graphs.
+
+## 5. Web visualization
+
+To conclude this project, a website has been designed and implemented. The goal is to create interactive visualizations of the different features and to show examples of them through the submissions. I recommend visiting it from a laptop (not a phone) for dimensioning reasons. Lastly, for a better user experience, it is better to have the latest version of the browser as certain functionalities are supported only in the newest (e.g. the smooth scrolling).
+
+The website can be reached [here](https://giovannigr.github.io/)
