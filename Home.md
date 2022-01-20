@@ -104,6 +104,8 @@ Fig. 3: Distribution of the 95 percentile of the lifetime for each subreddit
 In Fig. 3, the 95% lifetime is shown. This is the 95-percentile of the time passed from the last comment of a submission and its first one. It can be seen that  even though in both cases the maximum is similar (about 4 months), there are many more examples for "puppies" in which the lifetime is longer, especially after 30 days. In my opinion this is due to the speed of political news and actuality. If posts related to puppies are extemporaneous and not related to any actuality event, differently is for political posts. These are usually related to some event in real life and they are of interests only in a short span, as the attention period of the public opinion is becoming shorter and shorter. On the other hand, a post of a puppy grabs attention more independently, but then other factors, as the preference by the social of showing before more recent posts, play an important role in the lifetime.
 
 
+#### Comment network
+
 After seeing a general feature of the submissions (timelife), it's time to start looking at the networks built over them. In this project, two networks have been built starting from each post: a comments network and an author network. The author network will be explained later on. The comments network is indeed a tree in which the root is the first comment of the discussion, each node is a comment and a node is a child of another comment if it is its direct reply.  An example can be seen below. (N.B. that the first comment visible on the left image is actually the third node in the first line, "t1_gfmsxdk")
 
 <p align="center">
@@ -119,7 +121,7 @@ Having a comment tree for each submission allow to study several different prope
 <img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/direct_depth.png" alt="Matdfgeria" align="center">
 </p>
 <p align="center">
-Fig. 4: Distribution of the number of direct comments and of the maximum depth for each subreddit  
+Fig. 4: Distribution of the number of direct comments and of the maximum depth for each subreddit.  
 </p>
   
 It can be seen from the histograms above that these features decrease exponentially with the growing of the different amounts. So there are many more submissions with a little number of direct comments than with a big number, for example. This is also affected by the fact that the number of total comment is exponentially decreasing, as seen before. Regarding the different subreddits, it can be seen that "puppies" has many more direct comments that "PoliticalDiscussion". This means that generally, people tend to not a have a proper conversation in a puppy post, but just to comment the initial comment (usually an image). On the other hand, in political context, people tend to create more discussions, in which a user replies to a reply of another user and so on. In this way the number of direct comments is lower.
@@ -131,11 +133,14 @@ Below, an example of this behaviour:
 <img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization" alt="Matdfgeria" align="center">
 </p>
 <p align="center">
-Fig. 2: Parallelism between a submission and its author graph.  
+Fig. 2: Difference between a typical "puppies" and "PoliticalDiscussion" comment tree.  
 </p>
 
 
+#### Author network
 
+The second type of networks built over a submission is the author network. In this graph, every node represents a user that wrote a comment in the submission and there is a direct link between the user1 and the user2 if the user2 replied to a comment of the user1.
+Below an example:
 
 <p align="center">
 <img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/authorGraph.png" alt="Matdfgeria" align="center">
@@ -143,3 +148,21 @@ Fig. 2: Parallelism between a submission and its author graph.
 <p align="center">
 Fig. 2: Parallelism between a submission and its author graph.  
 </p>
+
+As before, we can study different features from this set of networks. Again, the detailed representation of all the histograms is shown in [this notebook!!!!] and below we show just a couple of them. In particular, we will see the histograms for the size of the largest connected component and the diameter of the graph.
+
+<p align="center">
+<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/conn_diam.png" alt="Matdfgeria" align="center">
+</p>
+<p align="center">
+Fig. 2: Distribution of the size of the largest connected component and of the diameter for each subreddit.
+</p>
+
+In the image above, the distribution of the two features for the two subreddits are shown.
+First of all it is worth to specify that all the authors reply to another comment (at least as a reply of the first one), so the author graph is always all connected. In this case, the largest connected component is computed by the undirect version of the graph, removing the author that started the submission. The diameter is the longest minimum distance between any pairs of vertices.
+
+It can be seen that as always the features decrease exponentially for the same reasons as before.
+
+We can see that for "PoliticalDiscussion" both features tend to have higher values and more examples in the higher values than not for "puppies". This is because, typically, in a political discussion the users (as seen before with the comments features) tend to reply each other and to create a proper conversation. In this way, each user participate in the main discussion and therefore the connected components are bigger. On the other hand, in a "puppies" discussion, the users tend to reply to the first comment (as seen before with the direct comments) or to reply in a muddler way, so removing the first author, the components tend to be unique or few users. 
+
+For the diameter, the explanation is analogous. Having main conversations in "PoliticalDiscussion", the distances between authors of different conversations are bigger
