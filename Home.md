@@ -93,7 +93,7 @@ The histograms above are identical, as expected. In fact, a match has been perfo
 In general, it can be seen that the histograms have an exponential decrease with respect to the number of comments (N.B. The scale on the y-axis is exponential). This means that in the great majority of the cases, a submission has few comments. Nevertheless, there are few cases in which there is a considerably higher number of comments (over 50). 
 
 
-## Lifetime features
+### Lifetime features
 
 Having equalized the size of the submissions, the next step is to analyze some of the features listed above. For reasons of slenderness and readability, only a few features have been visualized here, but in [THIS NOTEBOOK!!!!] all of them are shown.
 
