@@ -1,6 +1,4 @@
-Welcome to the SpecialCourseSocialVisualization wiki!
-
-The visualization website can be found [here](https://giovannigr.github.io/)
+**The visualization website can be found [here](https://giovannigr.github.io/)**
 
 # Report of the SpecialCourse in Social Visualization
 
