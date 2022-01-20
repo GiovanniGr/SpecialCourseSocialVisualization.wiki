@@ -92,6 +92,9 @@ Fig. 2: Distribution of the number of comments for each subreddit
 The histograms above are identical, as expected. In fact, a match has been performed to filter out from "PoliticalDiscussion" the submissions for which no "puppies" submissions were matching. In this way, all the biases derived from the difference in dimensions are filtered out. In fact, in a previous version of the project in which all submissions were left, the machine learning algorithm was classified based on the size of the submission, as the number of comments for "PoliticalDiscussion" was orders of magnitude, on average, bigger than for "puppies". 
 In general, it can be seen that the histograms have an exponential decrease with respect to the number of comments (N.B. The scale on the y-axis is exponential). This means that in the great majority of the cases, a submission has few comments. Nevertheless, there are few cases in which there is a considerably higher number of comments (over 50). 
 
+
+## Lifetime features
+
 Having equalized the size of the submissions, the next step is to analyze some of the features listed above. For reasons of slenderness and readability, only a few features have been visualized here, but in [THIS NOTEBOOK!!!!] all of them are shown.
 
 <p align="center">
