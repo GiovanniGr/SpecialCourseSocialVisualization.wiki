@@ -133,10 +133,10 @@ For the same reason, on the opposite, the maximum depth decreases slower for "Po
 Below, an example of this behaviour:
 
 <p align="center">
-<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/commentsExample" alt="Matdfgeria" align="center">
+<img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/commentsExample.png" alt="Matdfgeria" align="center">
 </p>
 <p align="center">
-Fig. 6: Difference between a typical "puppies" and "PoliticalDiscussion" comment tree.  
+Fig. 6: Difference between a typical "puppies" (on the left) and "PoliticalDiscussion" (right) comment tree.  
 </p>
 
 
@@ -176,7 +176,7 @@ Below, a real example:
 <img src="https://raw.githubusercontent.com/GiovanniGr/SpecialCourseSocialVisualization/main/images/authorExample.png" alt="Matdfgeria" align="center">
 </p>
 <p align="center">
-Fig. 9: Difference between a typical "puppies" and "PoliticalDiscussion" author graph.  
+Fig. 9: Difference between a typical "puppies" (left image) and "PoliticalDiscussion" (right) author graph.  
 </p>
 
 ## 4. Machine Learning classification
