@@ -13,7 +13,7 @@ As mentioned before, the different sections are only logically ordered, but they
 
 ##    1. Idealization
 
-The idea of this project is to study several different characteristics for many-to-many asynchronous networks structures and to try to classify a given network, based on those statistics, into different categories.
+The idea of this project is to study several different characteristics for many-to-many asynchronous networks structures and to try to classify a given network, based on those statistics, into different categories. For this project I greatly followed the ideas in [this reference](https://github.com/GiovanniGr/SpecialCourseSocialVisualization/blob/main/Many_to_many_asynchronous_fundamental_structures.pdf).
 
 The networks will be the discussions in [Reddit](https://www.reddit.com). Each discussion will create a comment network (i.e. the tree created by the comments in the discussion) and an author network (i.e. the graph created by the authors of the comments, linked if they replied to each other).
 
